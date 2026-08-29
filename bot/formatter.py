@@ -38,4 +38,6 @@ def build_caption(item: dict, translated_title: str, translated_summary: str) ->
     ]
 
     caption = "\n".join(parts)
-    if len(caption) > config.MAX_TE   
+    if len(caption) > config.MAX_TEXT_LENGTH:
+        caption = caption[: config.MAX_TEXT_LENGTH - 1] + "…"
+    return caption
